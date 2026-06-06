@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Server</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+        }
+        .test-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: #333;
+            border-radius: 5px;
+        }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+    </style>
+</head>
+<body>
+    <h1>اختبار تحميل الملفات</h1>
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        function testFile(url, name) {
+            return fetch(url)
+                .then(response => {
+                    if (response.ok) {
+                        results.innerHTML += `<div class="test-item success">✓ ${name}: تم التحميل بنجاح</div>`;
+                        return true;
+                    } else {
+                        results.innerHTML += `<div class="test-item error">✗ ${name}: خطأ ${response.status}</div>`;
+                        return false;
+                    }
+                })
+                .catch(error => {
+                    results.innerHTML += `<div class="test-item error">✗ ${name}: ${error.message}</div>`;
+                    return false;
+                });
+        }
+
+        // اختبار الملفات
+        Promise.all([
+            testFile('/static/js/main.080fc954.js', 'JavaScript File'),
+            testFile('/static/css/main.fd1272af.css', 'CSS File'),
+            testFile('/favicon.png', 'Favicon'),
+            testFile('/manifest.json', 'Manifest')
+        ]).then(() => {
+            results.innerHTML += '<div class="test-item" style="margin-top: 20px;"><strong>انتهى الاختبار</strong></div>';
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

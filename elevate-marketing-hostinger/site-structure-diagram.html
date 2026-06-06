@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مخطط بنية الموقع - Falcons Marketing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .site-structure {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid #863d1c;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(134, 61, 28, 0.4);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #863d1c;
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #863d1c 0%, #a04a2a 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .section-subtitle {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        .section-content {
+            margin-top: 20px;
+        }
+        
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .item {
+            background: rgba(134, 61, 28, 0.1);
+            border: 1px solid rgba(134, 61, 28, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .item:hover {
+            background: rgba(134, 61, 28, 0.2);
+            border-color: #863d1c;
+            transform: translateX(-5px);
+        }
+        
+        .item-title {
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .item-description {
+            font-size: 0.85em;
+            color: #ccc;
+            line-height: 1.5;
+        }
+        
+        .carousel-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .carousel-item {
+            background: linear-gradient(135deg, rgba(134, 61, 28, 0.2) 0%, rgba(134, 61, 28, 0.1) 100%);
+            border: 2px solid #863d1c;
+            border-radius: 10px;
+            padding: 15px;
+            flex: 1 1 200px;
+            min-width: 200px;
+            position: relative;
+        }
+        
+        .carousel-item::before {
+            content: '📱';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 20px;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .contact-box {
+            background: rgba(134, 61, 28, 0.15);
+            border-left: 4px solid #863d1c;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .contact-box-title {
+            font-weight: bold;
+            color: #863d1c;
+            margin-bottom: 8px;
+        }
+        
+        .tech-badge {
+            display: inline-block;
+            background: rgba(134, 61, 28, 0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            margin: 5px 5px 0 0;
+            border: 1px solid #863d1c;
+        }
+        
+        .arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #863d1c;
+            margin: 10px 0;
+        }
+        
+        .legend {
+            background: rgba(134, 61, 28, 0.1);
+            border: 1px solid #863d1c;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .legend-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #863d1c;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .color-react { background: #61dafb; }
+        .color-html { background: #863d1c; }
+        .color-js { background: #f7df1e; }
+        
+        @media (max-width: 768px) {
+            .items-grid,
+            .carousel-items,
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .section-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 مخطط بنية موقع Falcons Marketing</h1>
+        
+        <div class="site-structure">
+            <!-- React App Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">⚛️</div>
+                    <div>
+                        <div class="section-title">React Application (#root)</div>
+                        <div class="section-subtitle">تطبيق React الرئيسي - يتم تحميله من static/js/main.js</div>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="items-grid">
+                        <div class="item">
+                            <div class="item-title">🔝 Navbar (شريط التنقل)</div>
+                            <div class="item-description">
+                                القائمة العلوية مع روابط: الرئيسية، خدماتنا، انضم إلينا، أعمالنا
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="item-title">🏠 Hero Section (القسم الرئيسي)</div>
+                            <div class="item-description">
+                                القسم الافتتاحي - section#home - يعرض المحتوى الرئيسي للموقع
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">TypeScript</span>
+                        <span class="tech-badge">Vite</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Branding Services Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">🎨</div>
+                    <div>
+                        <div class="section-title">قسم "من نحن" (Branding Services)</div>
+                        <div class="section-subtitle">Carousel تفاعلي يعرض معلومات الشركة والخدمات الأساسية</div>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="carousel-items">
+                        <div class="carousel-item">
+                            <div class="item-title">من نحن</div>
+                            <div class="item-description">شركة تسويق رقمي متخصصة في تقديم حلول تسويقية شاملة</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">هدفنا</div>
+                            <div class="item-description">الريادة في السوق من خلال استراتيجيات تسويقية فعالة</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">الحملات الإعلانية</div>
+                            <div class="item-description">تخطيط وتنفيذ حملات إعلانية مدفوعة على جميع المنصات</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">المواقع والتصميم</div>
+                            <div class="item-description">تصميم وتطوير مواقع إلكترونية احترافية وتطبيقات ويب</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">التصوير والمونتاج</div>
+                            <div class="item-description">خدمات التصوير الفوتوغرافي والفيديو والمونتاج الاحترافي</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">Automation Services</div>
+                            <div class="item-description">حلول أتمتة العمليات التجارية وزيادة الكفاءة</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="tech-badge">Carousel Animation</span>
+                        <span class="tech-badge">Interactive</span>
+                        <span class="tech-badge">Auto-play (10s)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Services Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">🛠️</div>
+                    <div>
+                        <div class="section-title">قسم "خدماتنا" (Services Section)</div>
+                        <div class="section-subtitle">عرض تفصيلي للخدمات المتخصصة التي تقدمها الشركة</div>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="items-grid">
+                        <div class="item">
+                            <div class="item-title">🏢 التسويق العقاري</div>
+                            <div class="item-description">
+                                حلول تسويقية متخصصة للمطورين العقاريين والمكاتب التسويقية
+                                <br><a href="sawaed/real-estate-marketing.html" style="color: #863d1c;">→ صفحة تفصيلية</a>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="item-title">🏥 التسويق الطبي</div>
+                            <div class="item-description">
+                                حلول تسويقية متخصصة للقطاع الطبي والصحي مع محتوى طبي احترافي
+                                <br><a href="sawaed/medical-marketing.html" style="color: #863d1c;">→ صفحة تفصيلية</a>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="item-title">🛒 نمو المتاجر الإلكترونية</div>
+                            <div class="item-description">
+                                استراتيجيات تسويقية متكاملة لمساعدة المتاجر الإلكترونية على النمو
+                                <br><a href="sawaed/ecommerce-growth.html" style="color: #863d1c;">→ صفحة تفصيلية</a>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="item-title">📢 إدارة الحملات الإعلانية (PPC)</div>
+                            <div class="item-description">
+                                تخطيط وتنفيذ حملات إعلانية مدفوعة فعالة على منصات التواصل الاجتماعي
+                                <br><a href="sawaed/ppc-advertising.html" style="color: #863d1c;">→ صفحة تفصيلية</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="tech-badge">WOW.js Animations</span>
+                        <span class="tech-badge">Alternating Layout</span>
+                        <span class="tech-badge">Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Testimonials Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">💬</div>
+                    <div>
+                        <div class="section-title">قسم "آراء العملاء" (Testimonials Section)</div>
+                        <div class="section-subtitle">شهادات العملاء الراضين عن خدمات الشركة</div>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="items-grid">
+                        <div class="item">
+                            <div class="item-title">⭐ جينا كارليس - مالك متجر</div>
+                            <div class="item-description">
+                                "لقد ساعدتنا Falcons Marketing على زيادة مبيعاتنا بنسبة 300% خلال 6 أشهر فقط. فريق محترف ومتمكن من أحدث استراتيجيات التسويق الرقمي."
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="item-title">⭐ مات براندون - مستقل</div>
+                            <div class="item-description">
+                                "خدمة استثنائية! استطاعوا بناء هوية تجارية قوية لمشروعي وزيادة الوعي بالعلامة التجارية بشكل كبير. أنصح بهم بشدة."
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="item-title">⭐ جون لارسون - رائد أعمال</div>
+                            <div class="item-description">
+                                "من أفضل شركات التسويق الرقمي التي تعاملت معها. حملاتهم الإعلانية حققت نتائج مذهلة وعائد استثمار ممتاز. شكراً لكم!"
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="tech-badge">5 Stars Rating</span>
+                        <span class="tech-badge">WOW.js Animations</span>
+                        <span class="tech-badge">Hover Effects</span>
+                        <span class="tech-badge">Responsive Cards</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Clients Trust Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">🤝</div>
+                    <div>
+                        <div class="section-title">قسم "عملاء وثقوا بنا" (Clients Trust Section)</div>
+                        <div class="section-subtitle">كاروسيل تلقائي يعرض شعارات 10 عملاء</div>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="items-grid">
+                        <div class="item">
+                            <div class="item-title">🔄 كاروسيل تلقائي</div>
+                            <div class="item-description">
+                                حركة مستمرة تلقائية - 10 لوجوهات للعملاء تتحرك من اليمين لليسار بشكل مستمر
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="item-title">⏸️ إيقاف عند التمرير</div>
+                            <div class="item-description">
+                                الكاروسيل يتوقف تلقائياً عند تمرير الماوس فوقه لإتاحة الفرصة لرؤية الشعارات بوضوح
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="item-title">✨ تأثيرات Hover</div>
+                            <div class="item-description">
+                                عند التمرير على أي شعار، يظهر بتأثيرات جميلة مع إزالة التدرج الرمادي
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="tech-badge">Auto Carousel</span>
+                        <span class="tech-badge">CSS Animation</span>
+                        <span class="tech-badge">Infinite Loop</span>
+                        <span class="tech-badge">Hover Effects</span>
+                        <span class="tech-badge">10 Logos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Contact Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">📞</div>
+                    <div>
+                        <div class="section-title">قسم "تواصل معنا" (Contact Section)</div>
+                        <div class="section-subtitle">معلومات الاتصال ونموذج التواصل مع الشركة</div>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="contact-info">
+                        <div class="contact-box">
+                            <div class="contact-box-title">📍 معلومات الاتصال</div>
+                            <div class="item-description">
+                                • العنوان: 1842 Maple Avenue, Portland, Oregon 97204<br>
+                                • البريد: info@example.com<br>
+                                • ساعات العمل: الأحد-الجمعة 9ص-6م
+                            </div>
+                        </div>
+                        <div class="contact-box">
+                            <div class="contact-box-title">🗺️ خريطة Google Maps</div>
+                            <div class="item-description">
+                                خريطة تفاعلية تعرض موقع الشركة الجغرافي
+                            </div>
+                        </div>
+                        <div class="contact-box">
+                            <div class="contact-box-title">📝 نموذج الاتصال</div>
+                            <div class="item-description">
+                                نموذج HTML مع حقول: الاسم، البريد، الموضوع، الرسالة
+                                <br>يرسل إلى: sawaed/api/contact_handler.php
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="tech-badge">AOS Animations</span>
+                        <span class="tech-badge">PHP Form Handler</span>
+                        <span class="tech-badge">Google Maps API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-title">📋 مفتاح الألوان والتقنيات</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color color-react"></div>
+                    <span>React Application</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color color-html"></div>
+                    <span>HTML/CSS Sections</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color color-js"></div>
+                    <span>JavaScript Functions</span>
+                </div>
+                <div class="legend-item">
+                    <div style="color: #863d1c; font-weight: bold;">⬇️</div>
+                    <span>ترتيب الأقسام (من الأعلى للأسفل)</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Technical Details -->
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-header">
+                <div class="section-icon">⚙️</div>
+                <div>
+                    <div class="section-title">التفاصيل التقنية</div>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="items-grid">
+                    <div class="item">
+                        <div class="item-title">📦 المكتبات المستخدمة</div>
+                        <div class="item-description">
+                            • Bootstrap 5<br>
+                            • jQuery<br>
+                            • WOW.js (Animations)<br>
+                            • AOS (Animate On Scroll)<br>
+                            • Owl Carousel<br>
+                            • Lightbox<br>
+                            • Font Awesome Icons
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-title">🎨 التصميم</div>
+                        <div class="item-description">
+                            • اتجاه RTL (من اليمين لليسار)<br>
+                            • ألوان: #000000, #863d1c, #121212<br>
+                            • خطوط: Noto Sans Arabic, Poppins<br>
+                            • تصميم متجاوب (Responsive)
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-title">🔧 الوظائف الديناميكية</div>
+                        <div class="item-description">
+                            • إدراج الأقسام ديناميكياً بعد تحميل React<br>
+                            • Carousel تلقائي (Auto-play)<br>
+                            • تحديث قائمة التنقل تلقائياً<br>
+                            • إزالة أقسام React الافتراضية
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-title">📁 هيكل الملفات</div>
+                        <div class="item-description">
+                            • index.html (الصفحة الرئيسية)<br>
+                            • sawaed/ (مجلد الأصول والملفات)<br>
+                            • static/ (ملفات React المبنية)<br>
+                            • sawaed/api/ (معالجات PHP)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

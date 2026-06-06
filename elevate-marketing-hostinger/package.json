@@ -1,0 +1,49 @@
+{
+  "name": "falcons-marketing",
+  "version": "1.0.0",
+  "description": "Falcons Marketing Website",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "npx http-server . -p 5500 -o",
+    "start:both": "node start-both.js",
+    "react:dev": "node run-react-dev.js",
+    "react:build": "node run-react-build.js",
+    "build:react": "node run-react-build.js",
+    "copy:build": "node copy-build.js"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "cross-env": "^7.0.3"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

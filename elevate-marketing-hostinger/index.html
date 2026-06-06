@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Falcons Marketing - Digital Solutions" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Falcons Marketing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="/static/css/main.fD1XBjzv.css" rel="stylesheet" crossorigin />
+    <style>
+        /* Fallback حتى يتم تحميل التطبيق - تبقى الخلفية واضحة */
+        html, body {
+            margin: 0;
+            background: #0f172a !important;
+            color: #e2e8f0;
+        }
+        #root {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- إذا الموقع يعمل من مجلد فرعي (مثل /myapp/) غيّر إلى: window.APP_BASE = '/myapp'; -->
+    <script>window.APP_BASE = window.APP_BASE || '/';</script>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root">
+        <div style="display: flex; align-items: center; justify-content: center; height: 100vh; flex-direction: column;">
+            <div class="spinner" style="border: 5px solid #334155; border-top: 5px solid #a78bfa; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite;"></div>
+            <p style="margin-top: 20px; color: #cbd5e1;">جاري التحميل...</p>
+        </div>
+    </div>
+    <script>
+        function showError(msg, isPromise) {
+            var root = document.getElementById('root');
+            if (root) {
+                root.innerHTML = '<div style="padding: 24px; max-width: 500px; color: #f87171; background: #1e293b; border-radius: 12px; margin: 20px;"><h2 style="color: #fca5a5;">خطأ في تحميل التطبيق</h2><p>' + (msg || '') + '</p><p style="color: #94a3b8; font-size: 14px;">افتح Console (F12) ثم تبويب Console لرؤية التفاصيل.</p></div>';
+            }
+        }
+        window.addEventListener('error', function (e) {
+            console.error('Global error:', e.error);
+            showError((e.message || String(e.error || '')).substring(0, 200));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+            console.error('Unhandled rejection:', e.reason);
+            showError('خطأ في التحميل: ' + (e.reason && (e.reason.message || e.reason) || '').toString().substring(0, 150));
+        });
+        var scriptLoaded = false;
+        var checkScript = setInterval(function () {
+            if (scriptLoaded) { clearInterval(checkScript); return; }
+            setTimeout(function () {
+                var root = document.getElementById('root');
+                if (root && (root.innerHTML.indexOf('spinner') !== -1 || root.innerText.indexOf('جاري التحميل') !== -1)) {
+                    root.innerHTML = '<div style="padding: 24px; max-width: 500px; color: #a78bfa; background: #1e293b; border-radius: 12px; margin: 20px;"><h2 style="color: #c4b5fd;">⚠️ التطبيق لم يتم تحميله</h2><p>صفحة بيضاء؟ تحقق من Console (F12) واذكر أي أخطاء باللون الأحمر.</p></div>';
+                }
+            }, 6000);
+        }, 1000);
+    </script>
+    <script type="module" src="/static/js/main.DFeVzHn2.js" crossorigin
+        onload="scriptLoaded = true;"
+        onerror="document.getElementById('root').innerHTML = '<div style=\'padding: 20px; color: #f87171;\'><h2>فشل تحميل ملف JavaScript</h2><p>تأكد من المسار: /static/js/main.DFeVzHn2.js</p></div>';"></script>
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+
+</html>

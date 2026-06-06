@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Falcons Marketing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+        .test-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 5px;
+            border-left: 4px solid #333;
+        }
+        .success { 
+            border-left-color: #0f0; 
+            color: #0f0;
+        }
+        .error { 
+            border-left-color: #f00; 
+            color: #f00;
+        }
+        .warning {
+            border-left-color: #ff6b35;
+            color: #ff6b35;
+        }
+        h1 { color: #ff6b35; }
+        #console-output {
+            background: #000;
+            border: 1px solid #333;
+            padding: 10px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 اختبار تحميل الملفات</h1>
+    <div id="results"></div>
+    <div id="console-output"></div>
+
+    <script>
+        const results = document.getElementById('results');
+        const consoleOutput = document.getElementById('console-output');
+        
+        // Capture console errors
+        const originalError = console.error;
+        const originalLog = console.log;
+        const originalWarn = console.warn;
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            consoleOutput.innerHTML += '<div style="color: #f00;">[ERROR] ' + args.join(' ') + '</div>';
+        };
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            consoleOutput.innerHTML += '<div style="color: #0f0;">[LOG] ' + args.join(' ') + '</div>';
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            consoleOutput.innerHTML += '<div style="color: #ff6b35;">[WARN] ' + args.join(' ') + '</div>';
+        };
+        
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `test-item ${type}`;
+            div.innerHTML = message;
+            results.appendChild(div);
+        }
+        
+        function testFile(url, name) {
+            return fetch(url)
+                .then(response => {
+                    const contentType = response.headers.get('content-type');
+                    if (response.ok) {
+                        return response.text().then(text => {
+                            const isJS = url.endsWith('.js');
+                            const isCSS = url.endsWith('.css');
+                            
+                            let mimeCheck = '';
+                            if (isJS && !contentType.includes('javascript')) {
+                                mimeCheck = ' ⚠️ MIME type خاطئ: ' + contentType;
+                            } else if (isCSS && !contentType.includes('css')) {
+                                mimeCheck = ' ⚠️ MIME type خاطئ: ' + contentType;
+                            }
+                            
+                            addResult(
+                                `✓ ${name}: تم التحميل بنجاح (${(text.length / 1024).toFixed(2)} KB)${mimeCheck}`,
+                                mimeCheck ? 'warning' : 'success'
+                            );
+                            return true;
+                        });
+                    } else {
+                        addResult(`✗ ${name}: خطأ ${response.status} ${response.statusText}`, 'error');
+                        return false;
+                    }
+                })
+                .catch(error => {
+                    addResult(`✗ ${name}: ${error.message}`, 'error');
+                    return false;
+                });
+        }
+        
+        // Test root element
+        addResult('🔍 فحص عنصر root...', 'info');
+        const root = document.getElementById('root');
+        if (root) {
+            addResult('✓ عنصر #root موجود', 'success');
+        } else {
+            addResult('✗ عنصر #root غير موجود!', 'error');
+        }
+        
+        // Test files
+        addResult('🔍 فحص الملفات...', 'info');
+        Promise.all([
+            testFile('/static/js/main.080fc954.js', 'JavaScript File'),
+            testFile('/static/css/main.fd1272af.css', 'CSS File'),
+            testFile('/favicon.png', 'Favicon'),
+            testFile('/manifest.json', 'Manifest')
+        ]).then(() => {
+            addResult('<strong>✅ انتهى الاختبار</strong>', 'info');
+            addResult('افتح Console (F12) لرؤية أي أخطاء JavaScript', 'warning');
+        });
+        
+        // Try to load the main JS file
+        setTimeout(() => {
+            addResult('🔍 محاولة تحميل ملف JavaScript الرئيسي...', 'info');
+            const script = document.createElement('script');
+            script.src = '/static/js/main.080fc954.js';
+            script.defer = true;
+            script.onload = () => {
+                addResult('✓ ملف JavaScript تم تحميله بنجاح', 'success');
+                setTimeout(() => {
+                    if (root && root.innerHTML.trim() === '') {
+                        addResult('⚠️ ملف JavaScript تم تحميله لكن React لم يعرض المحتوى', 'warning');
+                        addResult('تحقق من Console (F12) لرؤية الأخطاء', 'warning');
+                    } else {
+                        addResult('✓ React يعمل بشكل صحيح!', 'success');
+                    }
+                }, 2000);
+            };
+            script.onerror = () => {
+                addResult('✗ فشل تحميل ملف JavaScript', 'error');
+            };
+            document.head.appendChild(script);
+        }, 1000);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
